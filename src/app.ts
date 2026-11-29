@@ -1,13 +1,13 @@
 import cors from "cors";
 import express from "express";
 import path from "path";
-
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 import session from "express-session";
 import ConnectMongoDB from "connect-mongodb-session";
 import routerAdmin from "./router-admin";
 import router from "./router";
+import { MORGAN_FORMAT } from "./libs/config";
 
 const MongoDBStore = ConnectMongoDB(session);
 const store = new MongoDBStore({
@@ -21,8 +21,21 @@ console.log("__dirname:", __dirname);
 app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static("./uploads"));
 app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(morgan(MORGAN_FORMAT));
 
 /** 2- SESSIONS **/
+app.use(
+  session({
+    secret: String(process.env.SESSION_SECRET),
+    cookie: {
+      maxAge: 1000 * 3600 * 3, // 3h
+    },
+    store: store,
+    resave: true,
+    saveUninitialized: true,
+  }),
+);
 
 /** 3-VIEWS **/
 app.set("views", path.join(__dirname, "views"));

@@ -5,14 +5,23 @@ import productController from "./controllers/product.controller";
 const router = express.Router();
 
 /** MEMBER **/
-router.get("/member/restaurant", memberController.getRestaurant);
+router.get("/member/store", memberController.getStore);
 router.post("/member/login", memberController.login);
 router.post("/member/signup", memberController.signup);
-router.post("/member/logout", memberController.logout);
-router.get("/member/detail", memberController.getMemberDetail);
+router.post(
+  "/member/logout",
+  memberController.verifyAuth,
+  memberController.logout,
+);
+router.get(
+  "/member/detail",
+  memberController.verifyAuth,
+  memberController.getMemberDetail,
+);
 
 router.post(
   "/member/update",
+  memberController.verifyAuth,
   uploader("members").single("memberImage"),
   memberController.updateMember,
 );
@@ -21,6 +30,10 @@ router.get("/member/top-users", memberController.getTopUsers);
 
 /** PRODUCT **/
 router.get("/product/all", productController.getProducts); // router.get("/product/all/:key/:id", productController.getProducts)
-router.get("/product/:id", productController.getProduct);
+router.get(
+  "/product/:id",
+  memberController.retrieveAuth,
+  productController.getProduct,
+);
 
 export default router;

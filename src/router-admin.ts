@@ -5,7 +5,7 @@ import productController from "./controllers/product.controller";
 const routerAdmin = express.Router();
 
 routerAdmin.get("/", storeController.goHome);
-/** Restaurant */
+/** STORE */
 routerAdmin
   .get("/login", storeController.getLogin)
   .post("/login/", storeController.processLogin);
@@ -19,18 +19,23 @@ routerAdmin
   );
 
 routerAdmin.get("/logout", storeController.logout);
-// routerAdmin.get("/check-me", storeController.checkAuthSession);
+routerAdmin.get("/check-me", storeController.checkAuthSession);
 
 /** Product */
-routerAdmin.get("/product/all", productController.getAllProducts);
+routerAdmin.get(
+  "/product/all",
+  storeController.verifyStore,
+  productController.getAllProducts,
+);
 routerAdmin.post(
   "/product/create",
+  storeController.verifyStore,
   makeUploader("products").array("productImages", 5),
   productController.createNewProduct,
 );
 routerAdmin.post(
   "/product/:id",
-
+  storeController.verifyStore,
   productController.updateChosenProduct,
 );
 

@@ -124,4 +124,34 @@ storeController.updateChosenUser = async (req: Request, res: Response) => {
   }
 };
 
+storeController.checkAuthSession = async (req: AdminRequest, res: Response) => {
+  try {
+    console.log("checkAuthSession");
+    if (req.session.member)
+      res.send(
+        `<script>alert('${req.session.member.memberNick}')</script>Hi, `,
+      );
+    else res.send(`<script>alert('${Message.NOT_AUTHENTICATED}')</script>`);
+  } catch (err) {
+    console.log("Error, checkAuthSession", err);
+    res.send(err);
+  }
+};
+
+storeController.verifyStore = (
+  req: AdminRequest,
+  res: Response,
+  next: NextFunction,
+) => {
+  if (req.session?.member?.memberType === MemberType.STORE) {
+    req.member = req.session.member;
+    next();
+  } else {
+    const message = Message.NOT_AUTHENTICATED;
+    res.send(
+      `<script>alert('${message}'); window.location.replace('/admin/login') </script> `,
+    );
+  }
+};
+
 export default storeController;
