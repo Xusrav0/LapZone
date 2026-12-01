@@ -8,6 +8,7 @@ import ConnectMongoDB from "connect-mongodb-session";
 import routerAdmin from "./router-admin";
 import router from "./router";
 import { MORGAN_FORMAT } from "./libs/config";
+import { T } from "./libs/types/common";
 
 const MongoDBStore = ConnectMongoDB(session);
 const store = new MongoDBStore({
@@ -22,6 +23,8 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use("/uploads", express.static("./uploads"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(cors({ credentials: true, origin: true }));
+app.use(cookieParser());
 app.use(morgan(MORGAN_FORMAT));
 
 /** 2- SESSIONS **/
@@ -36,6 +39,12 @@ app.use(
     saveUninitialized: true,
   }),
 );
+
+app.use((req, res, next) => {
+  const sessionInstance = req.session as T;
+  res.locals.member = sessionInstance.member;
+  next();
+});
 
 /** 3-VIEWS **/
 app.set("views", path.join(__dirname, "views"));
