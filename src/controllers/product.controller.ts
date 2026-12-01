@@ -58,7 +58,7 @@ productController.getAllProducts = async (req: AdminRequest, res: Response) => {
     console.log("getAllProducts");
     const data = await productService.getAllProducts();
     console.log("products:", data);
-    res.render("products", { products: data });
+    res.status(HttpCode.OK).json(data);
   } catch (err) {
     console.log("Error, getAllProducts", err);
     if (err instanceof Errors) res.status(err.code).json(err);
