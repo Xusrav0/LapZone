@@ -1,0 +1,57 @@
+<%- include('includes/header') %>
+
+<link rel="stylesheet" type="text/css" href="/css/home.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.js"></script>
+
+<body>
+  <div class="home-container">
+    <div class="navigation-menu">
+      <ul class="nav justify-content-center">
+        <% if(!member) { %>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/signup">Signup</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/login">Login</a>
+        </li>
+        <% } else { %>
+            
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/product/all">Menu</a>
+        </li>
+        <li class="nav-item" style="cursor: pointer">
+          <a class="nav-link" href="/admin/user/all">Users</a>
+        </li>
+        <li
+          class="nav-item"
+          style="cursor: pointer"
+          onclick="return confirm('Do you want to logout?')"
+        >
+          <a class="nav-link" href="/admin/logout">Logout</a>
+        </li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="home-logos">
+      <div class="home-logo">Lap</div>
+      <div class="home-logo1">Zone.</div>
+    </div>
+
+    <div class="main-content">
+      <p class="main_top">Power. Precision. Performance.</p>
+      <h1>Find Your<br /><span>Perfect Laptop</span></h1>
+      <p class="main-description">
+        Discover powerful laptops designed for work, gaming, and creativity.
+      </p>
+      <% if(!member) { %>
+      <a class="main-signup" href="/admin/signup">Create Account</a>
+      <% } %>
+    </div>
+  </div>
+<div></div>
+
+
+</body>
+
+<%- include('includes/footer') %>
