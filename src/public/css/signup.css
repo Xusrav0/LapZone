@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+}
+
+.signup-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px;
+  background-image: url("/image/loginnsignup.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.signup-container a {
+  text-decoration: none;
+  color: #75a9ff;
+  margin-left: 5px;
+  font-family: Georgia, serif;
+}
+
+.signup-container .signup-frame {
+  position: relative;
+  width: min(650px, 100%);
+  margin: 0;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 28px;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 25, 48, 0.96),
+    rgba(3, 8, 23, 0.98)
+  );
+  border: 1px solid rgba(40, 135, 255, 0.9);
+  box-shadow:
+    0 0 8px rgba(0, 119, 255, 0.8),
+    0 0 20px rgba(0, 119, 255, 0.45),
+    inset 0 0 25px rgba(0, 80, 255, 0.08);
+  backdrop-filter: blur(20px);
+}
+
+.signup-container .signup-top {
+  display: flex;
+  flex-direction: column;
+  font-family: Georgia, serif;
+  color: #ffffff;
+}
+
+.signup-container .signup-top span {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 34px;
+}
+
+.signup-container .signup-top div,
+.signup-container .signup-top p {
+  margin: 4px 0 0;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  line-height: 26px;
+}
+
+.signup-container .sign-input-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.signup-container .sign-input-frame .sign-up-frame {
+  position: relative;
+  width: calc(50% - 8px);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.signup-container .sign-up-frame label {
+  margin: 0 0 8px;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 18px;
+  color: #ffffff;
+}
+
+.signup-container .sign-up-frame input {
+  position: relative;
+  width: 100%;
+  height: 55px;
+  margin: 0;
+  padding: 0 20px;
+  background: #f6f5f5;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.signup-container .signup-input-frame,
+.signup-container .media-frame {
+  width: 100%;
+}
+
+.signup-container .media-frame {
+  position: relative;
+  height: auto;
+  min-height: 250px;
+  margin-top: 24px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.signup-container .media-frame .upload-img-frame {
+  position: relative;
+  width: 275px;
+  max-width: 48%;
+  height: 250px;
+  object-fit: cover;
+  display: flex;
+  border-radius: 15px;
+}
+
+.signup-container .upload-img-frame .delete-img {
+  position: absolute;
+  width: 37px;
+  height: 37px;
+  right: 5%;
+  top: 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  box-shadow: 0px 6px 15px rgba(64, 79, 104, 0.05);
+  border-radius: 8px;
+}
+
+.signup-container .media-frame .upload-container {
+  position: relative;
+  width: 52%;
+  height: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-container .media-text {
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 18px;
+  color: #ffffff;
+}
+
+.signup-container .file-box input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.signup-container .file-box label {
+  width: 138px;
+  height: 55px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #75a9ff;
+  border-radius: 0 8px 8px 0;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 26px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.signup-container .file-box .upload-name {
+  position: relative;
+  width: calc(100% - 138px);
+  height: 55px;
+  margin: 0;
+  padding: 0 20px;
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px 0 0 8px;
+}
+
+.signup-container .thumbnail-desc {
+  margin: 25px 0 0;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 26px;
+  color: #ffffff;
+}
+
+.signup-container .signup-btn {
+  position: relative;
+  width: 100%;
+  height: 70px;
+  margin: 28px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #3465b3;
+  border: 0;
+  border-radius: 10px;
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 33px;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  cursor: pointer;
+}

@@ -58,7 +58,7 @@ productController.getAllProducts = async (req: AdminRequest, res: Response) => {
     console.log("getAllProducts");
     const data = await productService.getAllProducts();
     console.log("products:", data);
-    res.status(HttpCode.OK).json(data);
+    res.render("products", { products: data }); /////////////////
   } catch (err) {
     console.log("Error, getAllProducts", err);
     if (err instanceof Errors) res.status(err.code).json(err);
@@ -82,7 +82,21 @@ productController.createNewProduct = async (
     data.productImages = req.files?.map((ele) => {
       return ele.path.replace(/\\/g, "/");
     });
+    //////////////////
+    data.productPrice = Number(String(req.body.productPrice).replace(/,/g, ""));
+    data.productLeftCount = Number(req.body.productLeftCount);
 
+    const sizeAliases: Record<string, string> = {
+      INCH13: "13 inch",
+      INCH14: "14 inch",
+      INCH15: "15 inch",
+      INCH16: "16 inch",
+    };
+    if (data.productSize && typeof data.productSize === "string") {
+      data.productSize = (sizeAliases[data.productSize] ??
+        data.productSize) as any;
+    }
+    //////////////////
     await productService.createNewProduct(data);
 
     res.send(

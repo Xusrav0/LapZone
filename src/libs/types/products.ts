@@ -7,7 +7,7 @@ import {
 
 export interface Product {
   _id: ObjectId;
-  ProductStatus: ProductStatus;
+  productStatus: ProductStatus;
   productCollection: ProductCollection;
   productName: string;
   productPrice: number;
@@ -29,7 +29,7 @@ export interface ProductInquiry {
 }
 
 export interface ProductInput {
-  ProductStatus?: ProductStatus;
+  productStatus?: ProductStatus;
   productCollection: ProductCollection;
   productName: string;
   productPrice: number;
@@ -42,7 +42,7 @@ export interface ProductInput {
 
 export interface ProductUpdateInput {
   _id: ObjectId;
-  ProductStatus?: ProductStatus;
+  productStatus?: ProductStatus;
   productCollection?: ProductCollection;
   productName?: string;
   productPrice?: number;
