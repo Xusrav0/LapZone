@@ -1,110 +1,316 @@
+/* =========================================
+   LAPZONE USERS PAGE
+   Same visual design as Products page
+========================================= */
+
 .users-container {
   position: relative;
-  width: auto;
-  height: auto;
-  min-width: 100%;
-  min-height: 100%;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(-45deg, #110303bf, #e37813, #011c1aba, #968383);
+
+  padding: 40px 16px;
+
+  background-image: url("/image/loginnsignup.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.users-container a {
-  text-decoration: none;
-  color: #000000;
-}
-
-.users-container .nav-item a {
-  color: #e3c08d;
-}
-
-.users-container .nav-item a.disabled {
-  color: #898071;
-}
+/* =========================================
+   NAVIGATION
+========================================= */
 
 .users-container .navigation-menu {
   position: absolute;
-  z-index: 10000;
-  top: 1%;
-  color: #efefee;
-  font-size: 40px;
-  font-family: monospace;
+  top: 24px;
+  z-index: 100;
+
+  width: auto;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
 }
+
+.users-container .navigation-menu .nav {
+  gap: 12px;
+  margin: 0;
+}
+
+.users-container .navigation-menu .nav-link {
+  min-width: 110px;
+  padding: 10px 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+
+  transition: all 0.25s ease;
+}
+
+.users-container .navigation-menu .nav-link:hover {
+  background: rgba(8, 65, 126, 0.95);
+  border-color: #1685ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.users-container .navigation-menu .nav-link.active {
+  background: linear-gradient(135deg, #1685ff, #004bd6);
+  border-color: #1685ff;
+  color: #ffffff;
+
+  box-shadow: 0 0 20px rgba(0, 110, 255, 0.45);
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .users-container .users-frame {
   position: relative;
-  padding-bottom: 80px;
   width: 100%;
-  height: auto;
+  min-height: 100vh;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  padding-bottom: 80px;
 }
 
 .users-container .users-frame .board {
   position: relative;
   margin-top: 100px;
-  width: 1320px;
+
+  width: 100%;
+  max-width: 1320px;
   height: auto;
+
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.users-container .board .dishes-table {
-  position: relative;
-  width: 100%;
-  height: auto;
-  margin-top: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
+/* =========================================
+   USERS TABLE CONTAINER
+========================================= */
 
 .users-container .board .user-table {
   position: relative;
-  width: 85%;
-  height: auto;
   margin-top: 30px;
+
+  width: 100%;
+  height: auto;
+
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
+/* =========================================
+   PAGE TITLE
+========================================= */
+
 .users-container .header-name {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 25px;
+  margin-bottom: 30px;
+
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
   color: #ffffff;
+
+  text-shadow:
+    0 0 10px rgba(0, 110, 255, 0.65),
+    0 0 25px rgba(0, 70, 255, 0.3);
 }
 
-.users-container select:focus {
-  min-width: 90%;
-  width: auto;
+/* =========================================
+   TABLE DESIGN
+========================================= */
+
+.users-container .user-table table {
+  position: relative;
+
+  width: 100%;
+  margin: 0;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  overflow: hidden;
+
+  background: rgba(2, 9, 25, 0.92);
+
+  border: 1px solid rgba(55, 130, 255, 0.85);
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 12px rgba(0, 100, 255, 0.3),
+    0 0 30px rgba(0, 70, 200, 0.15);
 }
+
+/* Table header */
+
+.users-container .user-table table thead th {
+  padding: 20px 15px;
+
+  background: rgba(10, 35, 80, 0.96) !important;
+
+  color: #e6f0ff !important;
+
+  border: none;
+  border-right: 1px solid rgba(70, 140, 255, 0.2);
+  border-bottom: 1px solid rgba(70, 140, 255, 0.5);
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Table body */
+
+.users-container .user-table table tbody td {
+  padding: 20px 15px;
+
+  background: rgba(3, 12, 30, 0.95) !important;
+
+  color: #e2eaff !important;
+
+  border: none;
+  border-right: 1px solid rgba(70, 140, 255, 0.15);
+  border-bottom: 1px solid rgba(70, 140, 255, 0.2);
+
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Remove last borders */
+
+.users-container .user-table table th:last-child,
+.users-container .user-table table td:last-child {
+  border-right: none;
+}
+
+.users-container .user-table table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Row hover */
+
+.users-container .user-table table tbody tr:hover td {
+  background: rgba(15, 65, 135, 0.5) !important;
+  transition: background 0.25s ease;
+}
+
+/* =========================================
+   MEMBER STATUS SELECT
+========================================= */
 
 .users-container .spec-select {
   position: relative;
-  padding: 0px 7px;
-  /*width: 100%;*/
-  height: 27px;
-  background: #ffffff;
-  border: 1px solid #dddddd;
+
+  min-width: 115px;
+  height: 36px;
+
+  padding: 0 12px;
+
+  background: rgba(5, 22, 50, 0.95);
+
+  border: 1px solid rgba(65, 140, 255, 0.65);
   border-radius: 8px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+
+  color: #55c5ff;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  outline: none;
+
+  transition: all 0.25s ease;
 }
 
-.users-container table td,
-table th {
-  text-align: center;
-  vertical-align: middle;
+.users-container .spec-select:hover,
+.users-container .spec-select:focus {
+  border-color: #1685ff;
+
+  box-shadow: 0 0 10px rgba(0, 110, 255, 0.4);
+}
+
+.users-container .spec-select option {
+  background: #07152d;
+  color: #ffffff;
+}
+
+/* =========================================
+   LOGIN REQUIRED MESSAGE
+========================================= */
+
+.users-container .board {
+  color: #ffffff;
+}
+
+.users-container .users-frame > .board:not(:has(.user-table)) {
+  font-family: Arial, sans-serif;
+  font-size: 28px !important;
+  font-weight: 600;
+
+  color: #ffffff !important;
+
+  text-shadow: 0 0 15px rgba(0, 110, 255, 0.7);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .users-container {
+    padding: 25px 12px;
+  }
+
+  .users-container .navigation-menu {
+    position: relative;
+    top: auto;
+    margin-bottom: 30px;
+  }
+
+  .users-container .navigation-menu .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .users-container .users-frame .board {
+    margin-top: 30px;
+    overflow-x: auto;
+    align-items: flex-start;
+  }
+
+  .users-container .user-table {
+    min-width: 650px;
+  }
+
+  .users-container .header-name {
+    font-size: 26px;
+  }
 }

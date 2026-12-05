@@ -27,13 +27,13 @@
     <div class="navigation-menu">
       <ul class="nav justify-content-center">
         <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
+          <a class="nav-link " href="/admin/">Home</a>
         </li>
         <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Menu</a>
+          <a class="nav-link" href="/admin/product/all">Products</a>
         </li>
         <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/user/all">Users</a>
+          <a class="nav-link active" href="/admin/user/all">Users</a>
         </li>
         <li
           class="nav-item"
@@ -67,7 +67,7 @@
               <td><%= value.memberPhone %></td>
               <td style="width: 13%">
                 <select class="spec-select member-status" id="<%= value._id %>">
-                  <option value="ACTIVE" <%= value.memberStatus === "ACTIVE" ? 'selected': '' %> >ACTIVE</option>
+                  <option  value="ACTIVE" <%= value.memberStatus === "ACTIVE" ? 'selected': '' %> >ACTIVE</option>
                   <option value="BLOCK" <%= value.memberStatus === "BLOCK" ? 'selected': '' %> >BLOCK</option>
                   <option value="DELETE" <%= value.memberStatus === "DELETE" ? 'selected': '' %> >DELETE</option>
                 </select>

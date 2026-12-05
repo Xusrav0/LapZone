@@ -15,7 +15,6 @@
 
 .home-container a {
   text-decoration: none;
-  color: #000000;
 }
 
 .home-container .nav-item a {
@@ -33,7 +32,7 @@
   z-index: 10000;
   width: auto;
   padding-bottom: 10px;
-  font-family: "Outfit", sans-serif;
+  font-family: Georgia, serif;
 }
 
 .home-container .navigation-menu .nav {
@@ -98,7 +97,7 @@
 body {
   overflow: hidden;
   background: #050508;
-  font-family: "Outfit", sans-serif;
+  font-family: Georgia, serif;
   color: var(--text-main);
 }
 
