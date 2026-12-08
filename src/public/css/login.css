@@ -27,7 +27,7 @@
 
 .login-container .login-frame {
   position: relative;
-  width: min(550px, 100%);
+  width: min(550px, 1320px);
   margin: 0;
   padding: 48px;
   border-radius: 28px;

@@ -1,87 +1,182 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/users.css" />
+<link rel="stylesheet" href="/css/users.css" />
 
 <body>
   <div class="users-container">
-    <% if(!member) { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/signup">SignUp</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/login">Login</a>
-        </li>
-      </ul>
-    </div>
 
-    <div class="users-frame" style="color: #dddddd">
-      <div class="board" style="font-size: 40px">Please login first!</div>
-    </div>
+    <% if (!member) { %>
 
-    <% } else { %>
-    <div class="navigation-menu">
-      <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link " href="/admin/">Home</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link" href="/admin/product/all">Products</a>
-        </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/user/all">Users</a>
-        </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you really want to logout?')"
-        >
-          <a class="nav-link" href="/admin/logout">Logout</a>
-        </li>
-      </ul>
-    </div>
+      <div class="navigation-menu">
+        <ul class="nav justify-content-center">
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/signup">SignUp</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/login">Login</a>
+          </li>
+        </ul>
+      </div>
 
-    <div class="users-frame">
-      <div class="board">
-        <div class="user-table">
-          <span class="header-name" style="margin-bottom: 30px"
-            >All Users List</span
-          >
-          <table class="table table-hover table-sm">
-            <thead class="thead-light">
-              <tr class="thead-light">
-                <th scope="col">No</th>
-                <th scope="col">Name</th>
-                <th scope="col">Phone</th>
-                <th scope="col">Status</th>
-              </tr>
-            </thead>
-            <% users.map(function(value, index) { %>
-            <tbody style="background: white">
-              <td><%= index +1 %></td>
-              <td><%= value.memberNick %></td>
-              <td><%= value.memberPhone %></td>
-              <td style="width: 13%">
-                <select class="spec-select member-status" id="<%= value._id %>">
-                  <option  value="ACTIVE" <%= value.memberStatus === "ACTIVE" ? 'selected': '' %> >ACTIVE</option>
-                  <option value="BLOCK" <%= value.memberStatus === "BLOCK" ? 'selected': '' %> >BLOCK</option>
-                  <option value="DELETE" <%= value.memberStatus === "DELETE" ? 'selected': '' %> >DELETE</option>
-                </select>
-              </td>
-            </tbody>
-            <% }) %>
-          </table>
+      <div class="users-frame" style="color: #dddddd">
+        <div class="board" style="font-size: 40px">
+          Please login first!
         </div>
       </div>
-    </div>
+
+    <% } else { %>
+
+      <div class="navigation-menu">
+        <ul class="nav justify-content-center">
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/admin/product/all">Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/admin/user/all">Users</a>
+          </li>
+          <li class="nav-item"
+              onclick="return confirm('Do you really want to logout?')">
+            <a class="nav-link" href="/admin/logout">Logout</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="users-frame">
+        <div class="board">
+
+          <div class="user-table">
+
+            <span class="header-name">All Users List</span>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="user-filters">
+
+              <div class="user-search">
+                <input
+                  type="text"
+                  id="user-search"
+                  placeholder="Search users by name or phone..."
+                />
+              </div>
+
+              <div class="user-status-filters">
+
+                <button class="user-filter active" data-status="ALL">
+                  All
+                </button>
+
+                <button class="user-filter" data-status="ACTIVE">
+                  Active
+                </button>
+
+                <button class="user-filter" data-status="BLOCK">
+                  Block
+                </button>
+
+                <button class="user-filter" data-status="DELETE">
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+            <!-- USER COUNT -->
+            <div class="user-results">
+              Showing <strong id="visible-count"><%= users.length %></strong>
+              of <strong id="total-count"><%= users.length %></strong> users
+            </div>
+
+            <!-- USERS TABLE -->
+            <table class="table table-hover table-sm">
+
+              <thead class="thead-light">
+                <tr>
+                  <th>No</th>
+                  <th>Name</th>
+                  <th>Phone</th>
+                  <th>Points</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody id="users-list">
+
+                <% users.forEach(function(value, index) { %>
+
+                  <tr
+                    class="user-row"
+                    data-name="<%= value.memberNick %>"
+                    data-phone="<%= value.memberPhone %>"
+                  >
+
+                    <td class="user-number"><%= index + 1 %></td>
+
+                    <td><%= value.memberNick %></td>
+
+                    <td><%= value.memberPhone %></td>
+
+                    <td>
+                      <span class="user-points">
+                        <%= value.memberPoints || 0 %> pts
+                      </span>
+                    </td>
+
+                    <td style="width: 13%">
+                      <select
+                        class="spec-select member-status"
+                        id="<%= value._id %>"
+                      >
+                        <option
+                          value="ACTIVE"
+                          <%= value.memberStatus === "ACTIVE" ? "selected" : "" %>>
+                          ACTIVE
+                        </option>
+
+                        <option
+                          value="BLOCK"
+                          <%= value.memberStatus === "BLOCK" ? "selected" : "" %>>
+                          BLOCK
+                        </option>
+
+                        <option
+                          value="DELETE"
+                          <%= value.memberStatus === "DELETE" ? "selected" : "" %>>
+                          DELETE
+                        </option>
+                      </select>
+                    </td>
+
+                  </tr>
+
+                <% }) %>
+
+                <tr id="no-users" style="display: none;">
+                  <td colspan="5" class="text-center">
+                    No users found.
+                  </td>
+                </tr>
+
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+
     <% } %>
+
   </div>
 
-  <script type="text/javascript" src="/js/users.js"></script>
+  <script src="/js/users.js"></script>
+
 </body>
 
 <%- include('includes/footer') %>

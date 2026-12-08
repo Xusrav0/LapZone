@@ -1,25 +1,23 @@
 <%- include('includes/header') %>
 
-<link rel="stylesheet" type="text/css" href="/css/products.css" />
+<link rel="stylesheet" href="/css/products.css" />
 
 <body>
   <div class="products-container">
+
     <div class="navigation-menu">
       <ul class="nav justify-content-center">
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link " href="/admin/">Home</a>
+        <li class="nav-item">
+          <a class="nav-link" href="/admin/">Home</a>
         </li>
-        <li class="nav-item" style="cursor: pointer">
-          <a class="nav-link active" href="/admin/product/all" >Products</a>
+        <li class="nav-item">
+          <a class="nav-link active" href="/admin/product/all">Products</a>
         </li>
-        <li class="nav-item" style="cursor: pointer">
+        <li class="nav-item">
           <a class="nav-link" href="/admin/user/all">Users</a>
         </li>
-        <li
-          class="nav-item"
-          style="cursor: pointer"
-          onclick="return confirm('Do you want to logout?')"
-        >
+        <li class="nav-item"
+            onclick="return confirm('Do you want to logout?')">
           <a class="nav-link" href="/admin/logout">Logout</a>
         </li>
       </ul>
@@ -27,13 +25,83 @@
 
     <div class="store-menu-frame">
       <div class="board">
-        <div class="dishes-table">
+
+        <div class="laptops-table">
+
           <span class="new-dish-txt" style="margin-bottom: 30px">
-            Store 
+            Store
           </span>
+
+          <!-- SEARCH AND FILTER SECTION -->
+          <div class="product-filters">
+
+            <!-- Search -->
+            <div class="search-box">
+              <input
+                type="text"
+                id="product-search"
+                placeholder="Search products by name or description..."
+              />
+            </div>
+
+            <!-- Brand Filters -->
+            <div class="brand-filters">
+
+              <button class="brand-filter active"
+                      data-brand="ALL">
+                All
+              </button>
+
+              <button class="brand-filter"
+                      data-brand="MACBOOK">
+                MacBook
+              </button>
+
+              <button class="brand-filter"
+                      data-brand="HP">
+                HP
+              </button>
+
+              <button class="brand-filter"
+                      data-brand="RAZER">
+                Razer
+              </button>
+
+              <button class="brand-filter"
+                      data-brand="ACER">
+                Acer
+              </button>
+
+              <button class="brand-filter"
+                      data-brand="LENOVO">
+                Lenovo
+              </button>
+
+            </div>
+
+            <!-- Status Filter -->
+            <div class="status-filter">
+              <select id="status-filter">
+                <option value="ALL">All Statuses</option>
+                <option value="PAUSE">Pause</option>
+                <option value="PROCESS">Process</option>
+                <option value="DELETE">Delete</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- PRODUCT COUNT -->
+          <div class="product-results">
+            Showing <span id="visible-count"><%= products.length %></span>
+            of <span id="total-count"><%= products.length %></span> products
+          </div>
+
+          <!-- PRODUCTS TABLE -->
           <table class="table table-bordered table-hover">
-            <thead class="thead-light" >
-              <tr class="thead-light">
+
+            <thead class="thead-light">
+              <tr>
                 <th scope="col">T/r</th>
                 <th scope="col">Product Name</th>
                 <th scope="col">Product Model</th>
@@ -43,45 +111,93 @@
                 <th scope="col">Status</th>
               </tr>
             </thead>
-            <% products.map(function(value, key) { %>
-              <tbody style="background: rgb(255, 255, 255)">
-              <td><%= key +1 %></td>
-              <td><%= value.productName %></td>
-              <td><%= value.productCollection %></td>
-              
-              <td>$<%= value.productPrice %></td>
-              <td><%= value.productLeftCount %></td>
-              <td><%= value.productSize %></td>
-              <td>
-                <select class="spec-select new-product-status" id = "<%= value._id %>">
-                  <option  value="PAUSE" <%= value.productStatus === "PAUSE" ? 'selected': '' %> >PAUSE</option>
-                  <option  value="PROCESS" <%= value.productStatus === "PROCESS" ? 'selected': '' %> >PROCESS</option>
-                  <option  value="DELETE" <%= value.productStatus === "DELETE" ? 'selected': '' %> >DELETE </option>
-                </select>
-              </td>
+
+            <tbody id="products-list">
+
+              <% products.forEach(function(value, key) { %>
+
+                <tr
+                  class="product-row"
+                  data-brand="<%= value.productCollection %>"
+                  data-name="<%= value.productName %>"
+                  data-description="<%= value.productDesc || '' %>"
+                  data-status="<%= value.productStatus %>"
+                >
+
+                  <td class="product-number"><%= key + 1 %></td>
+
+                  <td><%= value.productName %></td>
+
+                  <td><%= value.productCollection %></td>
+
+                  <td>$<%= value.productPrice %></td>
+
+                  <td><%= value.productLeftCount %></td>
+
+                  <td><%= value.productSize %></td>
+
+                  <td>
+                    <select
+                      class="spec-select new-product-status"
+                      id="<%= value._id %>"
+                    >
+                      <option value="PAUSE"
+                        <%= value.productStatus === "PAUSE" ? "selected" : "" %>>
+                        PAUSE
+                      </option>
+
+                      <option value="PROCESS"
+                        <%= value.productStatus === "PROCESS" ? "selected" : "" %>>
+                        PROCESS
+                      </option>
+
+                      <option value="DELETE"
+                        <%= value.productStatus === "DELETE" ? "selected" : "" %>>
+                        DELETE
+                      </option>
+                    </select>
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+              <!-- EMPTY RESULTS -->
+              <tr id="no-products" style="display: none;">
+                <td colspan="7" class="text-center">
+                  No products found.
+                </td>
+              </tr>
+
             </tbody>
-            <% }) %>
           </table>
-          <div
-            class="long-input"
-            style="align-items: flex-end; margin-bottom: 25px"
-          >
+
+          <div class="long-input"
+               style="align-items: flex-end; margin-bottom: 25px">
+
             <button class="btn btn-primary" id="process-btn">
               New Product
             </button>
+
           </div>
+
         </div>
+
+        <!-- NEW PRODUCT FORM -->
         <form
-        onsubmit="return validateForm()"
+          onsubmit="return validateForm()"
           action="/admin/product/create"
           method="POST"
-          class="dish-container"
+          class="laptop-container"
           enctype="multipart/form-data"
         >
+
           <div class="long-input" style="display: flex; align-items: center">
             <span class="new-dish-txt">NEW PRODUCT DETAIL</span>
           </div>
+
           <div class="login-input-frame">
+
             <div class="long-input">
               <label>Product Name</label>
               <input
@@ -91,14 +207,18 @@
                 class="product-name"
               />
             </div>
+
             <input
               name="productStatus"
               value="PAUSE"
               class="product-status"
               hidden
             />
+
           </div>
+
           <div class="half-input-frame">
+
             <div class="half-input">
               <label>Product Price</label>
               <input
@@ -108,6 +228,7 @@
                 class="product-price"
               />
             </div>
+
             <div class="half-input">
               <label>Product Left Counts</label>
               <input
@@ -117,8 +238,11 @@
                 class="product-left-count"
               />
             </div>
+
           </div>
+
           <div class="half-input-frame">
+
             <div class="half-input">
               <label>Product Model</label>
               <select class="product-collection" name="productCollection">
@@ -139,7 +263,9 @@
                 <option value="16 inch">16 inch</option>
               </select>
             </div>
+
           </div>
+
           <div class="long-input">
             <label>Product Description</label>
             <textarea name="productDesc" class="product-desc"></textarea>
@@ -147,74 +273,52 @@
 
           <div class="img-frame">
             <label>Product Images</label>
+
             <div class="media-frame">
-              <div class="upload-img-box">
-                <img src="/image/laptop.svg" class="1" id="image-section-1" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-one"
-                  required
-                  onchange="previewFileHandler(this, 1)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/image/laptop.svg" class="2" id="image-section-2" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-two"
-                  onchange="previewFileHandler(this, 2)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/image/laptop.svg" class="3" id="image-section-3" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-three"
-                  onchange="previewFileHandler(this, 3)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/image/laptop.svg" class="4" id="image-section-4" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-four"
-                  onchange="previewFileHandler(this, 4)"
-                />
-              </div>
-              <div class="upload-img-box">
-                <img src="/image/laptop.svg" class="5" id="image-section-5" />
-                <input
-                  type="file"
-                  id="file"
-                  name="productImages"
-                  class="image-five"
-                  onchange="previewFileHandler(this, 5)"
-                />
-              </div>
+
+              <% for(let i = 1; i <= 5; i++) { %>
+
+                <div class="upload-img-box">
+                  <img
+                    src="/image/laptop.svg"
+                    class="<%= i %>"
+                    id="image-section-<%= i %>"
+                  />
+
+                  <input
+                    type="file"
+                    name="productImages"
+                    class="image-<%= ['one', 'two', 'three', 'four', 'five'][i - 1] %>"
+                    <%= i === 1 ? 'required' : '' %>
+                    onchange="previewFileHandler(this, <%= i %>)"
+                  />
+                </div>
+
+              <% } %>
+
               <input name="storeIid" class="store-id" hidden />
+
             </div>
           </div>
 
           <div class="operation-buttons">
-            <button class="btn btn-danger" id="cancel-btn">Cancel</button>
+            <button class="btn btn-danger" id="cancel-btn">
+              Cancel
+            </button>
+
             <button type="submit" class="btn btn-primary" id="create-btn">
               Create
             </button>
           </div>
+
         </form>
+
       </div>
     </div>
   </div>
 
-  <script type="text/javascript" src="/js/products.js"></script>
+  <script src="/js/products.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </body>
 
 <%- include('includes/footer') %>

@@ -23,3 +23,75 @@ $(function () {
       });
   });
 });
+
+$(document).ready(function () {
+  let selectedStatus = "ALL";
+
+  const userSearch = $("#user-search");
+  const userRows = $(".user-row");
+
+  // Search and filter users
+  function filterUsers() {
+    const searchValue = userSearch.val().toLowerCase().trim();
+
+    let count = 0;
+
+    userRows.each(function () {
+      const row = $(this);
+
+      const userName = row.data("name").toLowerCase();
+      const userPhone = String(row.data("phone"));
+
+      const userStatus = row.find(".member-status").val();
+
+      // Search by name or phone
+      const matchesSearch =
+        userName.includes(searchValue) || userPhone.includes(searchValue);
+
+      // Filter by status
+      const matchesStatus =
+        selectedStatus === "ALL" || userStatus === selectedStatus;
+
+      // Combine filters
+      const isVisible = matchesSearch && matchesStatus;
+
+      row.toggle(isVisible);
+
+      if (isVisible) {
+        count++;
+
+        row.find(".user-number").text(count);
+      }
+    });
+
+    // Update user count
+    $("#visible-count").text(count);
+
+    // Show empty results
+    $("#no-users").toggle(count === 0);
+  }
+
+  // Search input
+  userSearch.on("input", function () {
+    filterUsers();
+  });
+
+  // Status filter buttons
+  $(".user-filter").on("click", function () {
+    selectedStatus = $(this).data("status");
+
+    $(".user-filter").removeClass("active");
+
+    $(this).addClass("active");
+
+    filterUsers();
+  });
+
+  // Refilter when individual user status changes
+  $(".member-status").on("change", function () {
+    filterUsers();
+  });
+
+  // Initial filtering
+  filterUsers();
+});

@@ -1,8 +1,3 @@
-/* =========================================
-   LAPZONE USERS PAGE
-   Same visual design as Products page
-========================================= */
-
 .users-container {
   position: relative;
   width: 100%;
@@ -21,9 +16,7 @@
   background-repeat: no-repeat;
 }
 
-/* =========================================
-   NAVIGATION
-========================================= */
+/* NAVIGATION */
 
 .users-container .navigation-menu {
   position: absolute;
@@ -73,9 +66,7 @@
   box-shadow: 0 0 20px rgba(0, 110, 255, 0.45);
 }
 
-/* =========================================
-   MAIN CONTENT
-========================================= */
+/* MAIN CONTENT */
 
 .users-container .users-frame {
   position: relative;
@@ -102,15 +93,13 @@
   align-items: center;
 }
 
-/* =========================================
-   USERS TABLE CONTAINER
-========================================= */
+/* USERS TABLE CONTAINER */
 
 .users-container .board .user-table {
   position: relative;
   margin-top: 30px;
 
-  width: 100%;
+  width: 1320px;
   height: auto;
 
   display: flex;
@@ -118,9 +107,7 @@
   align-items: center;
 }
 
-/* =========================================
-   PAGE TITLE
-========================================= */
+/* PAGE TITLE */
 
 .users-container .header-name {
   margin-bottom: 30px;
@@ -137,9 +124,7 @@
     0 0 25px rgba(0, 70, 255, 0.3);
 }
 
-/* =========================================
-   TABLE DESIGN
-========================================= */
+/* TABLE DESIGN */
 
 .users-container .user-table table {
   position: relative;
@@ -162,21 +147,141 @@
     0 0 30px rgba(0, 70, 200, 0.15);
 }
 
+/* USER SEARCH AND FILTERS */
+
+.user-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0 15px;
+  width: 100%;
+}
+
+/* Search */
+
+.user-search {
+  flex: 1;
+  min-width: 230px;
+}
+
+.user-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.user-search input:focus {
+  border-color: #075ed9;
+}
+
+/* Status Filters */
+
+.user-status-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-filter {
+  padding: 9px 16px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: transparent;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-filter:hover {
+  border-color: #075ed9;
+}
+
+.user-filter.active {
+  background: #075ed9;
+  color: white;
+  border-color: #075ed9;
+}
+
+/* User Count */
+
+.user-results {
+  margin: 12px 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.user-results strong {
+  color: #222;
+}
+
+/* Points */
+
+.user-points {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 15px;
+  background: #eef4ff;
+  color: #2764b5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Table */
+
+#users-list .user-row {
+  transition: background 0.2s ease;
+}
+
+#users-list .user-row:hover {
+  background: #f7f9fc;
+}
+
+#no-users td {
+  padding: 30px;
+  color: #888;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .user-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .user-search {
+    width: 100%;
+  }
+
+  .user-status-filters {
+    width: 100%;
+  }
+}
+
 /* Table header */
 
 .users-container .user-table table thead th {
-  padding: 20px 15px;
+  /* padding: 10px; */
 
-  background: rgba(10, 35, 80, 0.96) !important;
+  background: rgba(10, 35, 80, 0.96);
 
-  color: #e6f0ff !important;
+  color: #e6f0ff;
 
   border: none;
   border-right: 1px solid rgba(70, 140, 255, 0.2);
   border-bottom: 1px solid rgba(70, 140, 255, 0.5);
 
   font-family: Arial, sans-serif;
-  font-size: 15px;
+  font-size: 20px;
   font-weight: 700;
 
   text-align: center;
@@ -186,18 +291,18 @@
 /* Table body */
 
 .users-container .user-table table tbody td {
-  padding: 20px 15px;
+  padding: 15px 15px;
 
-  background: rgba(3, 12, 30, 0.95) !important;
+  background: rgba(3, 12, 30, 0.95);
 
-  color: #e2eaff !important;
+  color: #e2eaff;
 
   border: none;
   border-right: 1px solid rgba(70, 140, 255, 0.15);
   border-bottom: 1px solid rgba(70, 140, 255, 0.2);
 
   font-family: Arial, sans-serif;
-  font-size: 15px;
+  font-size: 20px;
 
   text-align: center;
   vertical-align: middle;
@@ -217,13 +322,11 @@
 /* Row hover */
 
 .users-container .user-table table tbody tr:hover td {
-  background: rgba(15, 65, 135, 0.5) !important;
+  background: rgba(15, 65, 135, 0.5);
   transition: background 0.25s ease;
 }
 
-/* =========================================
-   MEMBER STATUS SELECT
-========================================= */
+/* MEMBER STATUS SELECT */
 
 .users-container .spec-select {
   position: relative;
@@ -262,9 +365,7 @@
   color: #ffffff;
 }
 
-/* =========================================
-   LOGIN REQUIRED MESSAGE
-========================================= */
+/* LOGIN REQUIRED MESSAGE */
 
 .users-container .board {
   color: #ffffff;
@@ -272,45 +373,10 @@
 
 .users-container .users-frame > .board:not(:has(.user-table)) {
   font-family: Arial, sans-serif;
-  font-size: 28px !important;
+  font-size: 28px;
   font-weight: 600;
 
-  color: #ffffff !important;
+  color: #ffffff;
 
   text-shadow: 0 0 15px rgba(0, 110, 255, 0.7);
-}
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 768px) {
-  .users-container {
-    padding: 25px 12px;
-  }
-
-  .users-container .navigation-menu {
-    position: relative;
-    top: auto;
-    margin-bottom: 30px;
-  }
-
-  .users-container .navigation-menu .nav {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .users-container .users-frame .board {
-    margin-top: 30px;
-    overflow-x: auto;
-    align-items: flex-start;
-  }
-
-  .users-container .user-table {
-    min-width: 650px;
-  }
-
-  .users-container .header-name {
-    font-size: 26px;
-  }
 }
