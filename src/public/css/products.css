@@ -112,7 +112,7 @@
   align-items: center;
 }
 
-.products-container .new-dish-txt {
+.products-container .new-lap-txt {
   color: #ffffff;
   font-family: "Segoe UI", sans-serif;
   font-size: 32px;
@@ -285,7 +285,7 @@
 
 /* FORM TITLE */
 
-.products-container .laptop-container .new-dish-txt {
+.products-container .laptop-container .new-lap-txt {
   font-size: 25px;
   letter-spacing: 1.5px;
   margin-bottom: 10px;

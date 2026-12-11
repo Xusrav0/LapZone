@@ -1,4 +1,4 @@
-import { ObjectId } from "mongoose";
+import { Types } from "mongoose";
 import { shapeIntoMongooseObjectId } from "../libs/config";
 import { ProductStatus } from "../libs/enums/product.enum";
 import {
@@ -48,7 +48,7 @@ class ProductService {
   }
 
   public async getProduct(
-    memberId: ObjectId | null,
+    memberId: Types.ObjectId | null,
     id: string,
   ): Promise<Product> {
     const productId = shapeIntoMongooseObjectId(id);
@@ -73,7 +73,7 @@ class ProductService {
   public async createNewProduct(input: ProductInput): Promise<Product> {
     try {
       const product = await this.productModel.create(input);
-      return product.toObject() as Product;
+      return product.toObject() as unknown as Product;
     } catch (err) {
       console.log("Error, mode:createNewProduct:", err);
       throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
@@ -92,7 +92,7 @@ class ProductService {
     if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.UPDATE_FAILED);
 
     console.log("result:", result);
-    return result.toObject() as Product;
+    return result.toObject() as unknown as Product;
   }
 }
 

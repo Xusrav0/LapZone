@@ -1,11 +1,11 @@
-import { ObjectId } from "mongoose";
+import { Types } from "mongoose";
 
 import { Request } from "express";
 import { Session } from "express-session";
 import { MemberStatus, MemberType } from "../enums/member.enum";
 
 export interface Member {
-  _id: ObjectId;
+  _id: Types.ObjectId;
   memberType: MemberType;
   memberStatus: MemberStatus;
   memberNick: string;
@@ -37,7 +37,7 @@ export interface LoginInput {
 }
 
 export interface MemberUpdateInput {
-  _id: ObjectId;
+  _id: Types.ObjectId;
   memberStatus?: MemberStatus;
   memberNick?: string;
   memberPhone?: string;
